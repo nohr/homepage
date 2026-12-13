@@ -81,7 +81,7 @@ export default async function RootLayout({
           <Nav tags={tags} />
           <main>
             {children}
-            <Content info={info} posts={posts} />
+            <Content info={info} posts={posts} tags={tags} />
           </main>
           {isDraftMode && <VisualEditing />}
           <SpeedInsights />

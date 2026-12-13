@@ -2,7 +2,11 @@
 
 import CustomPortableText from "@/app/_components/portable-text";
 import Screen from "../_components/screen";
-import { AllPostQueryResult, InfoQueryResult } from "@/sanity.types";
+import {
+  AllPostQueryResult,
+  InfoQueryResult,
+  TagQueryResult,
+} from "@/sanity.types";
 import ProjectList from "@/app/_components/project-list";
 import { Suspense, useEffect } from "react";
 import { usePathname } from "next/navigation";
@@ -11,9 +15,11 @@ import { useLenis } from "lenis/react";
 export default function Content({
   info,
   posts,
+  tags,
 }: {
   info: InfoQueryResult;
   posts: AllPostQueryResult;
+  tags: TagQueryResult;
 }) {
   const pathname = usePathname();
   const lenis = useLenis();
@@ -37,7 +43,7 @@ export default function Content({
       {/* Projects */}
       <Screen id="work" className="!pt-[16.67svh] min-h-svh">
         <Suspense fallback={null}>
-          <ProjectList projects={posts} />
+          <ProjectList projects={posts} tags={tags} />
         </Suspense>
       </Screen>
       {/* About */}
