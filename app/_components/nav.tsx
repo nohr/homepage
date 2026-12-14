@@ -40,7 +40,8 @@ export default function Nav({ tags }: { tags: TagQueryResult }) {
             <div className="pointer-events-none flex flex-col order-2 justify-between h-full md:h-min md:col-start-5 col-span-2 *:w-fit *:cursor-pointer">
               <ScrollLink
                 href="/work"
-                scrollTo="#work"
+                scrollTo="#work-list"
+                offset={-90}
                 className="pointer-events-auto"
               >
                 Selected Works
@@ -52,7 +53,8 @@ export default function Nav({ tags }: { tags: TagQueryResult }) {
                       key={tag._id}
                       params={{ name: "t", value: tag.slug?.current ?? "" }}
                       href="/work"
-                      scrollTo="#work"
+                      scrollTo="#work-list"
+                offset={-90}
                       className="pointer-events-auto"
                     >
                       {tag.title}

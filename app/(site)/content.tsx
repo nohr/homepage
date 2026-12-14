@@ -27,7 +27,11 @@ export default function Content({
   useEffect(() => {
     const [, section, child] = pathname.split("/");
     // On /work/<slug> the open project scrolls itself into view.
-    if (section && !child) lenis?.scrollTo(`#${section}`, { offset: -90 });
+    if (!section || child) return;
+    // /work lands with the filter chips and first row just below the nav.
+    lenis?.scrollTo(section === "work" ? "#work-list" : `#${section}`, {
+      offset: -90,
+    });
   }, [pathname, lenis]);
 
   return (

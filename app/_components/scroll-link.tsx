@@ -11,12 +11,15 @@ export default function ScrollLink({
   scrollTo,
   className = "",
   params = undefined,
+  offset = 0,
 }: {
   children: React.ReactNode;
   href: string;
   scrollTo: string | number | HTMLElement;
   className?: string;
   params?: { name: string; value: string };
+  /** Passed to Lenis, e.g. -90 to land below the fixed nav. */
+  offset?: number;
 }) {
   const lenis = useLenis();
   const createQueryString = useQueryString();
@@ -25,7 +28,7 @@ export default function ScrollLink({
     <Link
       className={className}
       href={href + createQueryString(params?.name, params?.value)}
-      onClick={() => lenis?.scrollTo(scrollTo)}
+      onClick={() => lenis?.scrollTo(scrollTo, { offset })}
     >
       {children}
     </Link>

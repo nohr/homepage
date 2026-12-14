@@ -35,7 +35,7 @@ function filterOptions(projects: AllPostQueryResult, tags: TagQueryResult) {
 }
 
 const chipClass =
-  "px-2.5 py-0.5 rounded-full border text-[0.87em] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current";
+  "px-2.5 py-0.5 rounded-full border text-[0.87em] lowercase outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current";
 
 export default function ProjectList({
   projects,
@@ -83,7 +83,10 @@ export default function ProjectList({
     <>
       <WorkStage open={open} hovered={hovered} />
 
-      <div className="col-span-full md:col-span-2 md:col-start-5 md:pb-[min(70vh,560px)] text-[15px] leading-[1.45]">
+      <div
+        id="work-list"
+        className="col-span-full md:col-span-2 md:col-start-5 md:pb-[min(70vh,560px)] text-[15px] leading-[1.45]"
+      >
         {/* Sticks under the fixed nav with a solid band behind it, so the
             list never scrolls beneath the nav's links. */}
         <div
@@ -127,7 +130,7 @@ export default function ProjectList({
                 key={project._id}
                 project={project}
                 href={isOpen ? workHref(tag) : projectHref(project, tag)}
-                onClose={() => lenis?.scrollTo("#work", { offset: -90 })}
+                onClose={() => lenis?.scrollTo("#work-list", { offset: -90 })}
                 onPreview={setHovered}
                 isOpen={isOpen}
                 dimmed={!!open && !isOpen}
