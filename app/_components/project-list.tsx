@@ -84,11 +84,17 @@ export default function ProjectList({
       <WorkStage open={open} hovered={hovered} />
 
       <div className="col-span-full md:col-span-2 md:col-start-5 md:pb-[min(70vh,560px)] text-[15px] leading-[1.45]">
+        {/* Sticks under the fixed nav with a solid band behind it, so the
+            list never scrolls beneath the nav's links. */}
+        <div
+          id="work-filters"
+          className="sticky top-0 z-20 -mt-[90px] pt-[90px] pb-4 bg-white dark:bg-black"
+        >
         {options.length > 1 && (
           <div
             role="group"
             aria-label="Filter projects"
-            className="flex flex-wrap gap-1.5 mb-4"
+            className="flex flex-wrap gap-1.5"
           >
             {[{ value: "", label: "All" }, ...options].map((option) => {
               const pressed = (tag ?? "") === option.value;
@@ -111,6 +117,7 @@ export default function ProjectList({
             })}
           </div>
         )}
+        </div>
 
         <ul className="list-none m-0 p-0 border-t border-zinc-200 dark:border-zinc-800">
           {visible.map((project) => {

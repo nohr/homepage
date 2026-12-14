@@ -36,27 +36,31 @@ export default function WorkStage({
       >
         {/* The open project's media stays mounted so its video keeps playing. */}
         {open && (
-          <PreviewContent
-            project={open}
-            sizes="66vw"
-            className="absolute inset-0 p-4 [&>div]:max-h-full"
-          />
+          <div className="absolute inset-4 bottom-9">
+            <PreviewContent
+              project={open}
+              sizes="66vw"
+              fill
+              className="h-full w-full [&>div]:max-h-full"
+            />
+          </div>
         )}
 
         {/* Hovering another row lays its cover over the open media. */}
         {peek && (
-          <div className="absolute inset-0 flex items-center justify-center p-4 bg-zinc-100 dark:bg-zinc-950">
+          <div className="absolute inset-0 bg-zinc-100 dark:bg-zinc-950">
             {peek.cover?.url && (
-              <Image
-                src={peek.cover.url}
-                alt=""
-                width={peek.cover.width ?? 1600}
-                height={peek.cover.height ?? 900}
-                placeholder={peek.cover.lqip ? "blur" : "empty"}
-                blurDataURL={peek.cover.lqip ?? undefined}
-                sizes="66vw"
-                className="object-contain max-h-full max-w-full w-auto h-auto select-none"
-              />
+              <div className="absolute inset-4 bottom-9">
+                <Image
+                  src={peek.cover.url}
+                  alt=""
+                  fill
+                  placeholder={peek.cover.lqip ? "blur" : "empty"}
+                  blurDataURL={peek.cover.lqip ?? undefined}
+                  sizes="66vw"
+                  className="object-contain select-none"
+                />
+              </div>
             )}
           </div>
         )}

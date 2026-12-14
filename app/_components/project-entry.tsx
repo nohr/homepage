@@ -43,7 +43,9 @@ export default function ProjectEntry({
   // Bring the row into view when it opens.
   useEffect(() => {
     if (isOpen && rowRef.current) {
-      lenis?.scrollTo(rowRef.current, { offset: -90 });
+      // Land just below the sticky filter band (which includes the nav's 90px).
+      const band = document.getElementById("work-filters")?.offsetHeight ?? 90;
+      lenis?.scrollTo(rowRef.current, { offset: -band });
     }
   }, [isOpen, lenis]);
 
