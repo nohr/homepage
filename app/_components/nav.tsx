@@ -70,14 +70,14 @@ export default function Nav({ tags }: { tags: TagQueryResult }) {
             >
               About
             </ScrollLink>
-            <a
+            <ScrollLink
               className="pointer-events-auto order-3 col-start-6 justify-self-end md:col-start-12"
-              target="_blank"
-              href="https://aitenoria.gumroad.com"
-              rel="noreferrer noopener"
+              href="/shop"
+              scrollTo="#shop"
+              offset={-90}
             >
               Shop
-            </a>
+            </ScrollLink>
           </Suspense>
         </motion.nav>
       )}

@@ -8,6 +8,7 @@ import {
   TagQueryResult,
 } from "@/sanity.types";
 import ProjectList from "@/app/_components/project-list";
+import Shop from "@/app/_components/shop";
 import { Suspense, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
@@ -49,6 +50,13 @@ export default function Content({
         <Suspense fallback={null}>
           <ProjectList projects={posts} tags={tags} />
         </Suspense>
+      </Screen>
+      {/* Shop */}
+      <Screen id="shop" className="!pt-[16.67svh] items-start">
+        <h1 className="col-span-full">Shop</h1>
+        <Shop
+          project={posts.find((project) => project.slug === "eko-digital")}
+        />
       </Screen>
       {/* About */}
       <Screen id="about" className="!pt-[25svh] min-h-screen">

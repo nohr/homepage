@@ -85,7 +85,7 @@ export default function ProjectList({
 
       <div
         id="work-list"
-        className="col-span-full md:col-span-2 md:col-start-5 md:pb-[min(70vh,560px)] text-[15px] leading-[1.45]"
+        className="col-span-full md:col-span-2 md:col-start-5 pb-[240px] md:pb-[min(70vh,560px)] text-[15px] leading-[1.45]"
       >
         {/* Sticks under the fixed nav with a solid band behind it, so the
             list never scrolls beneath the nav's links. */}
