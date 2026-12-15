@@ -8,13 +8,30 @@ import * as THREE from "three";
 import { usePathname } from "next/navigation";
 import { useUIStore } from "@/hooks/useUIStore";
 import { openProjectKey } from "@/lib/projects";
+import { useDeviceTilt } from "@/hooks/useDeviceTilt";
+
+const MODELS = ["/models/head.pcd", "/models/body.pcd"];
+
+/**
+ * Download progress per model, keyed by file size: three.js reports progress
+ * events without saying which file they belong to, and the models differ in
+ * size. The loading screen shows the average across models.
+ */
+const downloaded = new Map<number, number>();
+function reportProgress(e: ProgressEvent) {
+  if (!e.lengthComputable || !e.total) return;
+  downloaded.set(e.total, Math.min(1, e.loaded / e.total));
+  let sum = 0;
+  downloaded.forEach((share) => (sum += share));
+  useUIStore.getState().setProgress(sum / MODELS.length);
+}
+
+const X_AXIS = new Vector3(1, 0, 0);
+const Y_AXIS = new Vector3(0, 1, 0);
 
 export const Scan = memo(function Scan() {
-  const { size } = useThree();
-  const [head, body] = useLoader(PCDLoader, [
-    "/models/head.pcd",
-    "/models/body.pcd",
-  ]);
+  const { size, camera } = useThree();
+  const [head, body] = useLoader(PCDLoader, MODELS, undefined, reportProgress);
   const headRef = useRef<Points>(null);
   const bodyRef = useRef<Points>(null);
   const groupRef = useRef<Group>(null);
@@ -23,6 +40,15 @@ export const Scan = memo(function Scan() {
   const frameCount = useRef(0);
   const lastPointer = useRef(new Vector2());
   const setLoaded = useUIStore((state) => state.setLoaded);
+
+  // Touch-only devices have no cursor to follow, so the head follows the
+  // viewer instead, judged from how the phone is tilted.
+  const touchOnly = useMemo(
+    () => window.matchMedia("(hover: none) and (pointer: coarse)").matches,
+    [],
+  );
+  const tilt = useDeviceTilt(touchOnly);
+  const gaze = useRef(new Vector2());
 
   // Memoize the material to prevent recreation on each render
   const mat = useMemo(() => {
@@ -60,6 +86,33 @@ export const Scan = memo(function Scan() {
     },
     [size.width],
   );
+
+  // Eases the gaze toward where the tilt says the viewer is. At rest the head
+  // looks straight at the camera (the viewer's eyes); tilting the phone by
+  // some angle turns the head by that same angle, so it keeps facing them.
+  const handleTilt = useCallback(() => {
+    const head = headRef.current;
+    if (!head) return;
+    // Until readings arrive (e.g. before iOS motion permission), look ahead.
+    const target = tilt.current.active
+      ? new Vector2(tilt.current.x, tilt.current.y)
+      : new Vector2();
+    gaze.current.lerp(target, 0.1);
+    const yaw = THREE.MathUtils.degToRad(gaze.current.x);
+    const pitch = THREE.MathUtils.degToRad(gaze.current.y);
+
+    const aim = (points: Points, follow: number) => {
+      const from = points.getWorldPosition(new Vector3());
+      const toViewer = camera.position
+        .clone()
+        .sub(from)
+        .applyAxisAngle(Y_AXIS, yaw * follow)
+        .applyAxisAngle(X_AXIS, -pitch * follow);
+      points.lookAt(from.add(toViewer));
+    };
+    aim(head, 1);
+    if (bodyRef.current) aim(bodyRef.current, 0.3);
+  }, [tilt, camera]);
 
   // Optimize breathing animation
   const handleBreath = useCallback(() => {
@@ -152,12 +205,16 @@ export const Scan = memo(function Scan() {
       // Increment frame counter
       frameCount.current += 1;
 
-      // Wait before only processing mouse movements every other frame
-      setTimeout(() => {
-        if (frameCount.current % 2 === 0) {
-          handleMouseMove(pointer);
-        }
-      }, 1750);
+      if (touchOnly) {
+        handleTilt();
+      } else {
+        // Wait before only processing mouse movements every other frame
+        setTimeout(() => {
+          if (frameCount.current % 2 === 0) {
+            handleMouseMove(pointer);
+          }
+        }, 1750);
+      }
 
       // Only update breathing every 3 frames
       if (frameCount.current % 3 === 0) {
@@ -171,7 +228,7 @@ export const Scan = memo(function Scan() {
       ref={groupRef}
       position={groupPosition}
       rotation={[0, 0, 0]}
-      scale={size.width < 768 ? 0.2 : 0.25}
+      scale={size.width < 768 ? 0.24 : 0.25}
       name="scan"
     >
       <points ref={headRef} geometry={head.geometry} material={mat} />
