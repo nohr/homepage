@@ -12,6 +12,7 @@ import Shop from "@/app/_components/shop";
 import { Suspense, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
+import { NAV_OFFSET, SECTION_TARGETS } from "@/lib/sections";
 
 export default function Content({
   info,
@@ -29,9 +30,9 @@ export default function Content({
     const [, section, child] = pathname.split("/");
     // On /work/<slug> the open project scrolls itself into view.
     if (!section || child) return;
-    // /work lands with the filter chips and first row just below the nav.
-    lenis?.scrollTo(section === "work" ? "#work-list" : `#${section}`, {
-      offset: -90,
+    // Land the section's first content just below the nav.
+    lenis?.scrollTo(SECTION_TARGETS[section] ?? `#${section}`, {
+      offset: NAV_OFFSET,
     });
   }, [pathname, lenis]);
 
@@ -53,14 +54,14 @@ export default function Content({
       </Screen>
       {/* Shop */}
       <Screen id="shop" className="!pt-[16.67svh] items-start">
-        <h1 className="col-span-full">Shop</h1>
+        <h1 id="shop-title" className="col-span-full">Shop</h1>
         <Shop
           project={posts.find((project) => project.slug === "eko-digital")}
         />
       </Screen>
       {/* About */}
-      <Screen id="about" className="!pt-[25svh] min-h-screen">
-        <h1 className="row-start-1">About</h1>
+      <Screen id="about" className="!pt-[25svh] min-h-[calc(125svh-90px)]">
+        <h1 id="about-title" className="row-start-1">About</h1>
         <p className="md:col-start-5 md:row-start-2 md:col-span-3 md:row-span-2 row-start-2 ">
           This page is currently under construction. <br /> Please reach me via
           email: hi[at]aitenoria.com

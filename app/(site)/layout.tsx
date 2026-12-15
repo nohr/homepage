@@ -78,7 +78,7 @@ export default async function RootLayout({
       <body>
         <Loader />
         <ScrollWrapper>
-          <Nav tags={tags} />
+          <Nav />
           <main>
             {children}
             <Content info={info} posts={posts} tags={tags} />
