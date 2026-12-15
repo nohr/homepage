@@ -57,7 +57,7 @@ export default function Shop({
         ref={sectionRef}
         className="col-span-full md:col-span-4 relative z-10 flex flex-col gap-4 text-[15px] leading-[1.45]"
       >
-        <div className="rounded bg-zinc-100 dark:bg-zinc-950 p-4 flex flex-col gap-3">
+        <div className="rounded-sm bg-zinc-100 dark:bg-zinc-950 p-4 flex flex-col gap-3">
           <label htmlFor="eko-specimen" className="sr-only">
             Type to try Eko Digital
           </label>
@@ -67,7 +67,7 @@ export default function Shop({
             onChange={(e) => setText(e.target.value)}
             spellCheck={false}
             rows={1}
-            className={`${eko.className} w-full resize-none bg-transparent outline-none leading-[1.05] min-h-[1.2em] [field-sizing:content] break-words`}
+            className={`${eko.className} w-full resize-none bg-transparent outline-hidden leading-[1.05] min-h-[1.2em] [field-sizing:content] break-words`}
             style={{ fontSize: size }}
           />
           <div className={`flex items-center gap-3 text-xs ${muted}`}>
@@ -87,7 +87,7 @@ export default function Shop({
         </div>
 
         <div
-          className={`${eko.className} rounded bg-zinc-100 dark:bg-zinc-950 p-4 grid gap-y-2 text-[clamp(28px,4.2vw,52px)] leading-none`}
+          className={`${eko.className} rounded-sm bg-zinc-100 dark:bg-zinc-950 p-4 grid gap-y-2 text-[clamp(28px,4.2vw,52px)] leading-none`}
           aria-label="Eko Digital glyphs"
         >
           {GLYPHS.map((row) => (
@@ -118,7 +118,7 @@ export default function Shop({
         <div className="flex flex-col gap-2 items-start">
           <a
             href={PRODUCT_URL}
-            className="px-4 py-1.5 rounded-full border border-current hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current motion-safe:transition-colors"
+            className="px-4 py-1.5 rounded-full border border-current hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black outline-hidden focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-current motion-safe:transition-colors"
           >
             Buy Eko Digital
           </a>

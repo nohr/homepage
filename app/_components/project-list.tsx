@@ -35,7 +35,7 @@ function filterOptions(projects: AllPostQueryResult, tags: TagQueryResult) {
 }
 
 const chipClass =
-  "px-2.5 py-0.5 rounded-full border text-[0.87em] lowercase outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current";
+  "px-2.5 py-0.5 rounded-full border text-[0.87em] lowercase outline-hidden focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-current";
 
 export default function ProjectList({
   projects,

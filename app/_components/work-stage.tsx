@@ -30,7 +30,7 @@ export default function WorkStage({
     <div className="hidden md:block md:col-span-4" aria-hidden="true">
       <figure
         className={clsx(
-          "sticky z-10 top-[90px] m-0 h-[min(70vh,560px)] rounded overflow-hidden motion-safe:transition-colors motion-safe:duration-300",
+          "sticky z-10 top-[90px] m-0 h-[min(70vh,560px)] rounded-sm overflow-hidden motion-safe:transition-colors motion-safe:duration-300",
           shown ? "bg-zinc-100 dark:bg-zinc-950" : "bg-transparent",
         )}
       >

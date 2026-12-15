@@ -1,4 +1,4 @@
-import { CogIcon } from "@sanity/icons";
+import { CogIcon } from "@sanity/icons/Cog";
 import { defineArrayMember, defineField, defineType } from "sanity";
 
 import * as demo from "@/sanity/lib/demo";
@@ -97,7 +97,7 @@ export default defineType({
           type: "string",
           validation: (rule) => {
             return rule.custom((alt, context) => {
-              if ((context.document?.ogImage as any)?.asset?._ref && !alt) {
+              if ((context.document?.ogImage as { asset?: { _ref?: string } } | undefined)?.asset?._ref && !alt) {
                 return "Required";
               }
               return true;

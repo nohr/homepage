@@ -71,14 +71,14 @@ export default function ProjectEntry({
         onFocus={() => onPreview(project)}
         onBlur={() => onPreview(undefined)}
         className={clsx(
-          "group grid grid-cols-[56px_1fr_auto] md:grid-cols-[1fr_auto] items-center gap-3 w-full py-2.5 rounded",
-          "outline-none focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-current",
+          "group grid grid-cols-[56px_1fr_auto] md:grid-cols-[1fr_auto] items-center gap-3 w-full py-2.5 rounded-sm",
+          "outline-hidden focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-[3px] focus-visible:outline-current",
           "motion-safe:transition-opacity motion-safe:duration-[250ms]",
           dimmed && "opacity-45",
         )}
       >
         {/* Mobile thumbnail */}
-        <span className="md:hidden relative size-14 rounded overflow-hidden bg-zinc-100 dark:bg-zinc-900">
+        <span className="md:hidden relative size-14 rounded-sm overflow-hidden bg-zinc-100 dark:bg-zinc-900">
           {cover?.url && (
             <Image
               src={cover.url}
@@ -114,7 +114,7 @@ export default function ProjectEntry({
             <PreviewContent
               project={project}
               sizes="100vw"
-              className="rounded overflow-hidden"
+              className="rounded-sm overflow-hidden"
             />
           )}
           {project.content ? (
