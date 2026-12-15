@@ -11,6 +11,7 @@ import Nav from "@components/nav";
 
 import ScrollWrapper from "../_components/scroll-wrapper";
 import { allPostQuery, infoQuery, tagQuery } from "@/sanity/lib/queries";
+import { withVideoCovers } from "@/sanity/lib/vimeo";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import Canva from "../(3D)/Canvas";
 import Content from "./content";
@@ -68,7 +69,9 @@ export default async function RootLayout({
   const { isEnabled: isDraftMode } = await draftMode();
   const tags = await sanityFetch({ query: tagQuery });
   const info = await sanityFetch({ query: infoQuery });
-  const posts = await sanityFetch({ query: allPostQuery });
+  const posts = await withVideoCovers(
+    await sanityFetch({ query: allPostQuery }),
+  );
 
   return (
     <html

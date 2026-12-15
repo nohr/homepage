@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { projectMetaQuery } from "@/sanity/lib/queries";
+import { vimeoThumbnail } from "@/sanity/lib/vimeo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -31,6 +32,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       : "";
   const description = text ? text.slice(0, 160) : undefined;
   const canonical = `/work/${encodeURIComponent(project.slug || slug)}`;
+  // Same rule as the work list: an own cover, else the video's frame.
+  const image =
+    (!project.hasOwnCover && project.vimeo
+      ? (await vimeoThumbnail(project.vimeo))?.url
+      : undefined) ?? project.image;
 
   return {
     title,
@@ -40,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      images: project.image ? [project.image] : undefined,
+      images: image ? [image] : undefined,
     },
   };
 }

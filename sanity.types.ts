@@ -372,7 +372,7 @@ export type PostQueryResult = null;
 
 // Source: sanity/lib/queries.ts
 // Variable: allPostQuery
-// Query: *[ _type == "project" ]{        _id,        _type,        _createdAt,        _updatedAt,        _rev,        name,        medium,        rank,        vimeo,        content,        "slug": slug.current,        "tags": tags[]->{ _id, title, "slug": slug.current },        orientation,        year,        role,        "cover": coalesce(cover, thumbnail.blurhash){          "url": asset->url,          "width": asset->metadata.dimensions.width,          "height": asset->metadata.dimensions.height,          "lqip": asset->metadata.lqip,          alt        },        program,        date      } | order(date desc)
+// Query: *[ _type == "project" ]{        _id,        _type,        _createdAt,        _updatedAt,        _rev,        name,        medium,        rank,        vimeo,        content,        "slug": slug.current,        "tags": tags[]->{ _id, title, "slug": slug.current },        orientation,        year,        role,        "hasOwnCover": defined(cover.asset),        "cover": coalesce(cover, thumbnail.blurhash){          "url": asset->url,          "width": asset->metadata.dimensions.width,          "height": asset->metadata.dimensions.height,          "lqip": asset->metadata.lqip,          alt        },        program,        date      } | order(date desc)
 export type AllPostQueryResult = Array<{
   _id: string;
   _type: "project";
@@ -393,6 +393,7 @@ export type AllPostQueryResult = Array<{
   orientation: "landscape" | "portrait" | null;
   year: number | null;
   role: string | null;
+  hasOwnCover: false | true;
   cover:
     | {
         url: string | null;
@@ -415,11 +416,13 @@ export type AllPostQueryResult = Array<{
 
 // Source: sanity/lib/queries.ts
 // Variable: projectMetaQuery
-// Query: *[_type == "project" && (slug.current == $slug || _id == $slug)][0]{  name,  "slug": slug.current,  "description": pt::text(content),  "image": coalesce(cover, thumbnail.blurhash).asset->url}
+// Query: *[_type == "project" && (slug.current == $slug || _id == $slug)][0]{  name,  "slug": slug.current,  "description": pt::text(content),  vimeo,  "hasOwnCover": defined(cover.asset),  "image": coalesce(cover, thumbnail.blurhash).asset->url}
 export type ProjectMetaQueryResult = {
   name: string | null;
   slug: string | null;
   description: string;
+  vimeo: number | null;
+  hasOwnCover: false | true;
   image: string | null;
 } | null;
 
@@ -470,8 +473,8 @@ declare global {
     '\n  *[_type == "post" && defined(slug.current)] | order(date desc, _updatedAt desc) [0] {\n    content,\n    \n  _id,\n  "status": select(_originalId in path("drafts.**") => "draft", "published"),\n  "title": coalesce(title, "Untitled"),\n  "slug": slug.current,\n  excerpt,\n  coverImage,\n  "date": coalesce(date, _updatedAt),\n  "author": author->{"name": coalesce(name, "Anonymous"), picture},\n\n  }\n': HeroQueryResult;
     '\n  *[_type == "post" && _id != $skip && defined(slug.current)] | order(date desc, _updatedAt desc) [0...$limit] {\n    \n  _id,\n  "status": select(_originalId in path("drafts.**") => "draft", "published"),\n  "title": coalesce(title, "Untitled"),\n  "slug": slug.current,\n  excerpt,\n  coverImage,\n  "date": coalesce(date, _updatedAt),\n  "author": author->{"name": coalesce(name, "Anonymous"), picture},\n\n  }\n': MoreStoriesQueryResult;
     '\n  *[_type == "post" && slug.current == $slug] [0] {\n    content,\n    \n  _id,\n  "status": select(_originalId in path("drafts.**") => "draft", "published"),\n  "title": coalesce(title, "Untitled"),\n  "slug": slug.current,\n  excerpt,\n  coverImage,\n  "date": coalesce(date, _updatedAt),\n  "author": author->{"name": coalesce(name, "Anonymous"), picture},\n\n  }\n': PostQueryResult;
-    '\n*[ _type == "project" ]{\n        _id,\n        _type,\n        _createdAt,\n        _updatedAt,\n        _rev,\n        name,\n        medium,\n        rank,\n        vimeo,\n        content,\n        "slug": slug.current,\n        "tags": tags[]->{ _id, title, "slug": slug.current },\n        orientation,\n        year,\n        role,\n        "cover": coalesce(cover, thumbnail.blurhash){\n          "url": asset->url,\n          "width": asset->metadata.dimensions.width,\n          "height": asset->metadata.dimensions.height,\n          "lqip": asset->metadata.lqip,\n          alt\n        },\n        program,\n        date\n      } | order(date desc)\n': AllPostQueryResult;
-    '\n*[_type == "project" && (slug.current == $slug || _id == $slug)][0]{\n  name,\n  "slug": slug.current,\n  "description": pt::text(content),\n  "image": coalesce(cover, thumbnail.blurhash).asset->url\n}\n': ProjectMetaQueryResult;
+    '\n*[ _type == "project" ]{\n        _id,\n        _type,\n        _createdAt,\n        _updatedAt,\n        _rev,\n        name,\n        medium,\n        rank,\n        vimeo,\n        content,\n        "slug": slug.current,\n        "tags": tags[]->{ _id, title, "slug": slug.current },\n        orientation,\n        year,\n        role,\n        "hasOwnCover": defined(cover.asset),\n        "cover": coalesce(cover, thumbnail.blurhash){\n          "url": asset->url,\n          "width": asset->metadata.dimensions.width,\n          "height": asset->metadata.dimensions.height,\n          "lqip": asset->metadata.lqip,\n          alt\n        },\n        program,\n        date\n      } | order(date desc)\n': AllPostQueryResult;
+    '\n*[_type == "project" && (slug.current == $slug || _id == $slug)][0]{\n  name,\n  "slug": slug.current,\n  "description": pt::text(content),\n  vimeo,\n  "hasOwnCover": defined(cover.asset),\n  "image": coalesce(cover, thumbnail.blurhash).asset->url\n}\n': ProjectMetaQueryResult;
     '\n* [_type == "info"] {...}\n': InfoQueryResult;
     '\n*[ _type == "tag" ]{\n    _id,\n    title,\n    slug,\n  }\n': TagQueryResult;
   }

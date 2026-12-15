@@ -50,6 +50,7 @@ export const allPostQuery = defineQuery(`
         orientation,
         year,
         role,
+        "hasOwnCover": defined(cover.asset),
         "cover": coalesce(cover, thumbnail.blurhash){
           "url": asset->url,
           "width": asset->metadata.dimensions.width,
@@ -67,6 +68,8 @@ export const projectMetaQuery = defineQuery(`
   name,
   "slug": slug.current,
   "description": pt::text(content),
+  vimeo,
+  "hasOwnCover": defined(cover.asset),
   "image": coalesce(cover, thumbnail.blurhash).asset->url
 }
 `);

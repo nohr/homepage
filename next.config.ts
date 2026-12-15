@@ -39,6 +39,8 @@ const nextConfig: NextConfig = {
         port: "",
         pathname: "/**/**",
       },
+      // Video projects' thumbnails (see sanity/lib/vimeo.ts).
+      { protocol: "https", hostname: "i.vimeocdn.com", pathname: "/video/**" },
     ],
   },
 };
