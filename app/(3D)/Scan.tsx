@@ -154,9 +154,31 @@ export const Scan = memo(function Scan() {
     }
   }, [handleReturnAttention, setLoaded]);
 
-  const handleExitScene = useCallback(
-    (scene: THREE.Scene) => {
-      if (!groupRef.current) return;
+  // While a project is open the scan slides back and is then hidden, and the
+  // canvas stops redrawing to save power. On close it is shown again and the
+  // canvas is woken up. The scan always stays in the scene: removing it used
+  // to leave the canvas asleep with nothing to wake it, so it never came back.
+  const setFrameloop = useThree((state) => state.setFrameloop);
+  useEffect(() => {
+    const group = groupRef.current;
+    if (!group) return;
+    if (!projectOpen) {
+      group.visible = true;
+      setFrameloop("always");
+      return;
+    }
+    const hide = setTimeout(() => {
+      group.visible = false;
+      setFrameloop("demand");
+    }, 750);
+    return () => clearTimeout(hide);
+  }, [projectOpen, setFrameloop]);
+
+  useFrame(({ pointer }) => {
+    if (!groupRef.current) return;
+
+    // A project is open: turn ahead and slide back until hidden (see above).
+    if (projectOpen) {
       handleReturnAttention();
       groupRef.current.position.lerp(
         new Vector3(
@@ -166,29 +188,8 @@ export const Scan = memo(function Scan() {
         ),
         0.05,
       );
-      setTimeout(() => {
-        if (groupRef.current) {
-          groupRef.current.visible = false;
-          scene.remove(groupRef.current);
-        }
-      }, 750);
-    },
-    [handleReturnAttention],
-  );
-
-  useFrame(({ pointer, scene }) => {
-    if (!groupRef.current) return;
-
-    // Handle path changes
-    if (projectOpen) {
-      handleExitScene(scene);
       return;
     } else {
-      // Only add to scene if not already there
-      if (!groupRef.current.parent) {
-        scene.add(groupRef.current);
-      }
-
       if (groupRef.current.position.z > -3.5) {
         groupRef.current.position.lerp(
           new Vector3(

@@ -1,23 +1,10 @@
 import { Suspense } from "react";
 import { Scan } from "./Scan";
-import { useFrame } from "@react-three/fiber";
 // import { Perf } from "r3f-perf";
 
+// Scan switches the canvas between always and demand redraws as projects
+// open and close.
 function Scene() {
-  useFrame((state) => {
-    if (!state.scene.children[0] && state.frameloop === "always") {
-      // wait 500ms before switching to demand
-      setTimeout(() => {
-        state.setFrameloop("demand");
-      }, 500);
-    } else if (
-      state.scene.children.length > 0 &&
-      state.frameloop === "demand"
-    ) {
-      state.setFrameloop("always");
-    }
-  });
-
   return (
     <Suspense fallback={null}>
       <Scan />
