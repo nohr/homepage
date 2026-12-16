@@ -50,19 +50,19 @@ export default function Nav() {
             {/* Links */}
             <ScrollLink
               className="pointer-events-auto order-3 col-start-5 md:col-start-9"
-              href="/about"
-              scrollTo={SECTION_TARGETS.about}
-              offset={NAV_OFFSET}
-            >
-              About
-            </ScrollLink>
-            <ScrollLink
-              className="pointer-events-auto order-3 col-start-6 justify-self-end md:col-start-12"
               href="/shop"
               scrollTo={SECTION_TARGETS.shop}
               offset={NAV_OFFSET}
             >
               Shop
+            </ScrollLink>
+            <ScrollLink
+              className="pointer-events-auto order-3 col-start-6 justify-self-end md:col-start-12"
+              href="/about"
+              scrollTo={SECTION_TARGETS.about}
+              offset={NAV_OFFSET}
+            >
+              About
             </ScrollLink>
           </Suspense>
         </motion.nav>
